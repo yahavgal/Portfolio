@@ -51,7 +51,6 @@ const SkillCard = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
   position: relative;
 
   svg {
@@ -71,7 +70,7 @@ const SkillCard = styled.div`
     font-size: 0.85rem;
     color: ${(props) => props.theme.accent};
     font-weight: bold;
-    opacity: 0;
+    opacity: 1;
     transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
   }
 

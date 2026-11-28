@@ -1,253 +1,228 @@
-import React, { useState } from "react";
-import styled, { keyframes, css } from "styled-components";
-import Confetti from "react-confetti";
-import { FaEnvelope, FaUser, FaPaperPlane, FaCheckCircle, FaTrophy, FaFire } from "react-icons/fa";
-import HeadlineContainer from "../components/HeadlineContainer";
+import React, { useRef, useState } from 'react';
+import styled from 'styled-components';
+import { FaArrowRight, FaCheckCircle, FaLinkedin, FaPaperPlane } from 'react-icons/fa';
+import PageLayout from '../components/PageLayout';
 
-/* 🔥 Keyframe Animations */
-const fadeIn = keyframes`
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+const ContactContent = styled.div`
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 48px 28px 80px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 28px 20px 56px;
+  }
 `;
 
-const explode = keyframes`
-  0% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.5); opacity: 0.5; }
-  100% { transform: scale(3); opacity: 0; }
+const Introduction = styled.div`
+  padding-top: 12px;
+  color: ${({ theme }) => theme.textPrimary};
+  small {
+    color: ${({ theme }) => theme.gold};
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.12; margin: 20px 0 24px; }
+  p { color: ${({ theme }) => theme.textSecondary}; line-height: 1.8; max-width: 35ch; }
 `;
 
-const popUp = keyframes`
-  0% { transform: scale(0.5); opacity: 0; }
-  50% { transform: scale(1.1); opacity: 1; }
-  100% { transform: scale(1); }
-`;
-
-/* 🔥 Styled Components */
-const ContactContainer = styled.div`
-  display: flex;
+const LinkedInLink = styled.a`
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  height: 100vh;
-  backdrop-filter: blur(12px);
-  animation: ${fadeIn} 0.8s ease-out;
-  position: relative;
-  overflow: hidden;
+  gap: 10px;
+  margin-top: 30px;
+  color: ${({ theme }) => theme.textPrimary};
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-bottom: 1px solid ${({ theme }) => theme.accent};
+  padding-bottom: 10px;
+  &:hover { color: ${({ theme }) => theme.accent}; }
 `;
 
-const ContactForm = styled.form`
-  background: rgba(${(props) => props.theme.componentBackgroundRGB}, 0.8);
-  padding: 40px;
-  border-radius: 12px;
-  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
-  display: flex;
-  flex-direction: column;
-  width: 400px;
-  max-width: 90%;
-  backdrop-filter: blur(8px);
-  transition: all 0.3s ease-in-out;
-
-  ${({ isExploding }) =>
-    isExploding &&
-    css`
-      animation: ${explode} 0.8s ease-in-out forwards;
-    `}
-
-  @media (max-width: 500px) {
-    padding: 30px;
-  }
-`;
-
-const FormTitle = styled.h2`
-  text-align: center;
-  color: ${(props) => props.theme.accent};
-  margin-bottom: 20px;
-  font-size: 1.8rem;
-  letter-spacing: 1px;
-`;
-
-const InputGroup = styled.div`
-  position: relative;
-  margin-bottom: 20px;
-
-  svg {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: ${(props) => props.theme.textSecondary};
-  }
-`;
-
-const InputField = styled.input`
-  width: 100%;
-  padding: 14px 16px 14px 44px;
-  background: rgba(${(props) => props.theme.backgroundRGB}, 0.2);
-  border: 2px solid transparent;
-  border-radius: 8px;
-  font-size: 1rem;
-  color: ${(props) => props.theme.textPrimary};
-  transition: all 0.3s ease-in-out;
-  outline: none;
-
-  &:focus {
-    border-color: ${(props) => props.theme.accent};
-    box-shadow: 0px 0px 10px rgba(${(props) => props.theme.accentRGB}, 0.4);
-  }
-`;
-
-const Textarea = styled.textarea`
-  width: 100%;
-  padding: 14px 16px;
-  background: rgba(${(props) => props.theme.backgroundRGB}, 0.2);
-  border: 2px solid transparent;
-  border-radius: 8px;
-  font-size: 1rem;
-  color: ${(props) => props.theme.textPrimary};
-  height: 120px;
-  resize: none;
-  transition: all 0.3s ease-in-out;
-  outline: none;
-
-  &:focus {
-    border-color: ${(props) => props.theme.accent};
-    box-shadow: 0px 0px 10px rgba(${(props) => props.theme.accentRGB}, 0.4);
-  }
-`;
-
-const SendButton = styled.button`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: ${(props) => props.theme.accent};
-  color: ${(props) => props.theme.componentBackground};
-  border: none;
-  border-radius: 8px;
-  padding: 14px;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.3s ease-in-out;
-  box-shadow: 0px 4px 12px rgba(${(props) => props.theme.accentRGB}, 0.3);
-
-  svg {
-    margin-left: 10px;
-    font-size: 1.2rem;
-  }
-
-  &:hover {
-    transform: translateY(-2px);
-    background: ${(props) => props.theme.accentDark};
-    box-shadow: 0px 6px 18px rgba(${(props) => props.theme.accentRGB}, 0.5);
-  }
-`;
-
-const SuccessMessage = styled.div`
-  font-size: 2rem;
-  text-align: center;
-  color: ${(props) => props.theme.accent};
-  font-weight: bold;
-  animation: ${popUp} 0.8s ease-in-out;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+const Form = styled.form`
+  display: grid;
   gap: 20px;
-  background: rgba(${(props) => props.theme.componentBackgroundRGB}, 0.8);
-  padding: 40px 50px;
-  border-radius: 15px;
-  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
-  max-width: 90%;
-  width: 450px;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
-  
-  @media (max-width: 600px) {
-    font-size: 1.5rem;
-    padding: 30px;
-    width: 90%;
+  padding: 30px;
+  border: 1px solid ${({ theme }) => theme.border};
+  border-radius: 16px;
+  background: ${({ theme }) => theme.componentBackground};
+  color: ${({ theme }) => theme.textPrimary};
+  position: relative;
+  @media (max-width: 480px) { padding: 24px 20px; }
+`;
+
+const Field = styled.div`
+  display: grid;
+  gap: 8px;
+  label { font-size: 0.85rem; font-weight: 600; }
+  input, textarea {
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    width: 100%;
+    padding: 12px 14px;
+    background: ${({ theme }) => theme.background};
+    border: 1px solid ${({ theme }) => theme.border};
+    border-radius: 8px;
+    color: ${({ theme }) => theme.textPrimary};
+    &::placeholder { color: ${({ theme }) => theme.textSecondary}; opacity: 0.8; }
+    &:focus { outline: 2px solid ${({ theme }) => theme.accent}; outline-offset: 2px; }
+    &:disabled { opacity: 0.7; }
   }
+  textarea { min-height: 148px; resize: vertical; }
 `;
 
-const TrophyIcon = styled(FaTrophy)`
-  font-size: 70px;
-  background: linear-gradient(
-    90deg,
-    ${(props) => props.theme.accent} 0%,
-    ${(props) => props.theme.accentLight || '#6D5BF5'} 50%,
-    #4F46E5 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0px 5px 12px rgba(0, 0, 0, 0.4);
+const Honeypot = styled.div`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 `;
 
-const Contact = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [isExploding, setIsExploding] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+const SubmitButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: ${({ theme }) => theme.accent};
+  color: ${({ theme }) => theme.onAccent};
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 180ms ease;
+  &:hover:not(:disabled) {
+    background: ${({ theme }) => theme.accentDark};
+    color: ${({ theme }) => theme.textPrimary};
+  }
+  &:disabled { opacity: 0.65; cursor: wait; }
+`;
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+const Status = styled.p`
+  color: ${({ theme }) => theme.textPrimary};
+  font-size: 0.9rem;
+  line-height: 1.6;
+  padding: 12px 14px;
+  border-left: 2px solid ${({ theme }) => theme.accent};
+  background: ${({ theme }) => theme.background};
+`;
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+const Success = styled.div`
+  border: 1px solid ${({ theme }) => theme.border};
+  border-radius: 16px;
+  padding: 40px 30px;
+  background: ${({ theme }) => theme.componentBackground};
+  color: ${({ theme }) => theme.textPrimary};
+  svg { color: ${({ theme }) => theme.gold}; font-size: 2rem; }
+  h2 { margin: 20px 0 12px; }
+  p { color: ${({ theme }) => theme.textSecondary}; line-height: 1.7; margin-bottom: 28px; }
+`;
 
-    const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
+const emptyForm = { name: '', email: '', message: '', website: '' };
 
+export default function Contact() {
+  const [formData, setFormData] = useState(emptyForm);
+  const [status, setStatus] = useState('idle');
+  const [error, setError] = useState('');
+  const sending = useRef(false);
+
+  const handleChange = ({ target }) => {
+    setFormData((current) => ({ ...current, [target.name]: target.value }));
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (sending.current) return;
+    const payload = Object.fromEntries(Object.entries(formData).map(([key, value]) => [key, value.trim()]));
+    if (!payload.name || !payload.email || !payload.message) {
+      setError('Please enter your name, email, and message.');
+      return;
+    }
+
+    sending.current = true;
+    setStatus('sending');
+    setError('');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25000);
     try {
-      const response = await fetch(`${API_BASE_URL}/send`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          message: formData.message.trim(),
-        }),
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
       });
-
-      const result = await response.json();
-      console.log("Response from server:", result);
-
-      if (result.success) {
-        setIsExploding(true);
-        setTimeout(() => {
-          setSubmitted(true);
-        }, 800); // Matches explosion animation
-      } else {
-        alert("Failed to send message.");
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success !== true) {
+        throw new Error(result?.message || 'Please try again or reach out on LinkedIn.');
       }
-    } catch (error) {
-      console.error("Error sending message:", error);
-      alert("Error sending message.");
+      setStatus('success');
+      setFormData(emptyForm);
+    } catch (failure) {
+      setStatus('idle');
+      setError(failure.name === 'AbortError'
+        ? 'The request took too long. Please try again or reach out on LinkedIn.'
+        : 'Unable to send your message. ' + (failure.message === 'Failed to fetch'
+          ? 'Check your connection and try again, or reach out on LinkedIn.'
+          : failure.message));
+    } finally {
+      clearTimeout(timeout);
+      sending.current = false;
     }
   };
 
   return (
-    <ContactContainer>
-      {submitted && <Confetti numberOfPieces={200} />}
-      {submitted ? (
-        <SuccessMessage>
-          <TrophyIcon />
-          <HeadlineContainer title="Success!" tagline="Your message has been sent successfully." />
-        </SuccessMessage>
-      ) : (
-        <ContactForm onSubmit={handleSubmit} isExploding={isExploding}>
-          <FormTitle>Let's Connect</FormTitle>
-          <InputGroup>
-            <FaUser />
-            <InputField type="text" name="name" placeholder="Your Name" value={formData.name} onChange={handleChange} required />
-          </InputGroup>
-          <InputGroup>
-            <FaEnvelope />
-            <InputField type="email" name="email" placeholder="Your Email" value={formData.email} onChange={handleChange} required />
-          </InputGroup>
-          <InputGroup>
-            <Textarea name="message" placeholder="Your Message" value={formData.message} onChange={handleChange} required />
-          </InputGroup>
-          <SendButton type="submit">
-            Send Message <FaPaperPlane />
-          </SendButton>
-        </ContactForm>
-      )}
-    </ContactContainer>
+    <PageLayout>
+      <ContactContent>
+        <Introduction>
+          <small>Start a conversation</small>
+          <h1>Let’s build<br />something great.</h1>
+          <p>Have a project in mind, a question, or an idea worth exploring? I’d love to hear from you.</p>
+          <LinkedInLink href="https://www.linkedin.com/in/yahav-gal-727502203/" target="_blank" rel="noopener noreferrer">
+            <FaLinkedin aria-hidden="true" /> Connect on LinkedIn <FaArrowRight aria-hidden="true" />
+          </LinkedInLink>
+        </Introduction>
+        {status === 'success' ? (
+          <Success role="status">
+            <FaCheckCircle aria-hidden="true" />
+            <h2>Message sent.</h2>
+            <p>Thanks for reaching out. Your message is on its way to my inbox.</p>
+            <SubmitButton type="button" onClick={() => setStatus('idle')}>Send another message</SubmitButton>
+          </Success>
+        ) : (
+          <Form onSubmit={handleSubmit} aria-label="Contact Yahav" aria-busy={status === 'sending'}>
+            <Field>
+              <label htmlFor="contact-name">Your name</label>
+              <input id="contact-name" name="name" autoComplete="name" placeholder="What should I call you?" value={formData.name} onChange={handleChange} maxLength={100} required disabled={status === 'sending'} />
+            </Field>
+            <Field>
+              <label htmlFor="contact-email">Email address</label>
+              <input id="contact-email" type="email" name="email" autoComplete="email" placeholder="you@example.com" value={formData.email} onChange={handleChange} maxLength={254} required disabled={status === 'sending'} />
+            </Field>
+            <Field>
+              <label htmlFor="contact-message">Your message</label>
+              <textarea id="contact-message" name="message" placeholder="Tell me what you have in mind…" value={formData.message} onChange={handleChange} maxLength={5000} required disabled={status === 'sending'} />
+            </Field>
+            <Honeypot aria-hidden="true">
+              <label htmlFor="contact-website">Leave this field empty</label>
+              <input id="contact-website" name="website" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
+            </Honeypot>
+            {error && <Status role="alert">{error}</Status>}
+            <SubmitButton type="submit" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send message'} <FaPaperPlane aria-hidden="true" />
+            </SubmitButton>
+          </Form>
+        )}
+      </ContactContent>
+    </PageLayout>
   );
-};
-
-export default Contact;
+}

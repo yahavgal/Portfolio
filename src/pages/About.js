@@ -111,21 +111,21 @@ const About = () => {
       <FloatingBubble expanded={expanded} onClick={() => setExpanded(!expanded)}>
         {expanded && (
           <>
-            <BubbleButton href="https://github.com/yahavgal" target="_blank">
+            <BubbleButton href="https://github.com/yahavgal" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
               <FaGithub />
             </BubbleButton>
-            <BubbleButton href="https://www.linkedin.com/in/yahav-gal-727502203/" target="_blank">
+            <BubbleButton href="https://www.linkedin.com/in/yahav-gal-727502203/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
               <FaLinkedin />
             </BubbleButton>
-            <BubbleButton href="/resume.pdf" download>
+            <BubbleButton href="/Yahav%20Gal%20-%20Resume.pdf" download aria-label="Download resume">
               <FaFileDownload />
             </BubbleButton>
-            <BubbleButton href="/contact">
+            <BubbleButton href="/contact" aria-label="Contact Yahav">
               <FaEnvelope />
             </BubbleButton>
           </>
         )}
-        <ExpandButton>
+        <ExpandButton aria-label={expanded ? 'Hide profile links' : 'Show profile links'} aria-expanded={expanded}>
           {expanded ? <FaTimes /> : <FaPlus />}
         </ExpandButton>
       </FloatingBubble>

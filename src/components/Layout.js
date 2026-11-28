@@ -9,13 +9,13 @@ import Contact from "../pages/Contact";
 import Header from "./Header";
 
 /* Layout Component */
-const Layout = ({ toggleTheme, isDarkMode }) => {
+const Layout = () => {
   const location = useLocation();
   const [projectExpanded, setProjectExpanded] = useState(false); // ✅ Track project expansion
 
   return (
     <>
-      {!projectExpanded && <Header toggleTheme={toggleTheme} isDarkMode={isDarkMode} />} {/* ✅ Hide header when expanded */}
+      {!projectExpanded && <Header />}
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<PageTransition><Home /></PageTransition>} />

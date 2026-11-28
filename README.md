@@ -1,54 +1,43 @@
-# 🎨 Portfolio Website  
+# Yahav Gal — Portfolio
 
-Welcome to my **personal portfolio website**, a modern, interactive showcase of my skills, projects, and design expertise. This platform demonstrates my approach to **web development, UI/UX design**, and seamless **user interactions**.
+Personal portfolio for my development and product design work, including **Synapse** and **Shrine**.
 
-📍 **Live Demo**: [View Portfolio on Vercel](https://portfolio-neon-omega-57.vercel.app/)  
+[View the live portfolio](https://portfolio-neon-omega-57.vercel.app/)
 
----
+## Design
 
-## 🔥 Features  
+The site uses Synapse's graphite surfaces, Body red, Mind amber, and Solar Gold accents. Projects include accessible detail dialogs and responsive layouts. Synapse is presented as a mobile product in development; its repository remains private.
 
-- ✅ **Deployed on Vercel** – Fast, scalable, and globally distributed.  
-- ✅ **Backend for Form Submission** – Built with **Node.js & Express.js** to handle contact form submissions.  
-- ✅ **High-Fidelity UI** – Designed in [Figma](https://www.figma.com/design/GnoCNojkfu6HB2cz9G7eVn/Portfolio?m=auto&t=VA2m99nBGCscb8Yd-1) for a pixel-perfect experience.  
-- ✅ **Animated Page Transitions** – Powered by `framer-motion` for smooth navigation.  
-- ✅ **Interactive Project Cards** – Expandable views with in-depth descriptions, features, and screenshots.  
-- ✅ **Responsive & Mobile-Friendly** – Optimized for all devices.  
+## Development
 
----
+Use Node.js 22 or newer.
 
-## 🛠️ Tech Stack  
+```sh
+npm install
+npm install --prefix contact-backend
+npm run start:contact
+```
 
-### **Frontend:**  
-- **React.js** – Component-based, fast-rendering UI  
-- **Styled-Components** – Custom theming & styling  
-- **Framer Motion** – Smooth page transitions  
-- **Swiper.js** – Interactive project carousels  
+In a separate terminal:
 
-### **Backend:**  
-- **Node.js & Express.js** – Handles form submissions  
-- **Nodemailer** – Sends emails via the contact form  
+```sh
+npm start
+```
 
-### **Hosting & Deployment:**  
-- **Frontend:** Deployed with **Vercel**  
-- **Backend:** Hosted on **Vercel Serverless Functions**  
+The frontend runs on port 3000 and proxies `/api/contact` to the local backend on port 5000. See [contact setup](docs/contact-setup.md) for the ignored email environment file.
 
----
+## Checks
 
-## 📄 Future Enhancements  
-- **CMS Integration** – Manage portfolio content dynamically.  
-- **More Animations** – Smooth micro-interactions and hover effects.  
-- **Blog Section** – Share thoughts and experiences in web development.  
+```sh
+npm test -- --watchAll=false --runInBand
+npm run test:contact
+npm run build
+```
 
----
+Tests use mocked email transport and never send messages.
 
-## 👨‍💻 Author  
+## Deployment
 
-**Yahav Gal**  
-Full-Stack Developer | Product Designer  
+The GitHub `main` branch is connected to the existing Vercel project. Vercel builds the React frontend and deploys `api/contact.js` as a serverless function. The contact form uses the same domain as the website, with server-only `EMAIL` and `PASSWORD` environment variables. Never put email credentials in `REACT_APP_` variables.
 
-🔗 **LinkedIn**: [linkedin.com/in/yahav-gal](https://www.linkedin.com/in/yahav-gal-727502203/)  
-
----
-
-*This portfolio website is a testament to my dedication to web development and design. Thank you for visiting!* 🚀
+Built with React, styled-components, Framer Motion, and Nodemailer. Local API development uses Express.

@@ -10,7 +10,6 @@ const HeadlineContainer = styled.div`
   text-align: center;
   width: 100%;
   flex: 0 0 auto;
-  max-height: 20vh;
   margin-bottom: 15px;
   padding: 20px 10px;
 
@@ -27,8 +26,8 @@ const HeadlineContainer = styled.div`
     background: linear-gradient(
       90deg,
       ${(props) => props.theme.accent} 0%,
-      ${(props) => props.theme.accentLight || '#6D5BF5'} 50%,
-      #4F46E5 100%
+      ${(props) => props.theme.accentLight} 50%,
+      ${(props) => props.theme.gold} 100%
     );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;

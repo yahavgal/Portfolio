@@ -1,27 +1,25 @@
-import React, { useState } from "react";
+import React from "react";
 import { BrowserRouter as Router } from "react-router-dom";
 import styled, { ThemeProvider } from "styled-components";
-import { lightTheme, darkTheme } from "./themes";
+import { darkTheme } from "./themes";
 import Layout from "./components/Layout";
 
 /* Styled Components */
 const AppContainer = styled.div`
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   background: ${(props) => props.theme.background};
+  color: ${(props) => props.theme.textPrimary};
 `;
 
 /* App Component */
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
-  const toggleTheme = () => setIsDarkMode(!isDarkMode);
-
   return (
-    <ThemeProvider theme={isDarkMode ? darkTheme : lightTheme}>
+    <ThemeProvider theme={darkTheme}>
       <Router>
         <AppContainer>
-          <Layout toggleTheme={toggleTheme} isDarkMode={isDarkMode} />
+          <Layout />
         </AppContainer>
       </Router>
     </ThemeProvider>
