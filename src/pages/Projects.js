@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { FaArrowRight, FaFigma, FaSlideshare, FaQuestionCircle, FaLightbulb, FaMobileAlt, FaPalette } from 'react-icons/fa';
+import { FaArrowRight, FaFigma, FaSlideshare, FaQuestionCircle, FaLightbulb } from 'react-icons/fa';
 import HeadlineContainer from '../components/HeadlineContainer';
 import ExpandedProject from '../components/ExpandedProject';
 import PageLayout from '../components/PageLayout';
@@ -125,45 +125,13 @@ const projectData = [
     name: 'Synapse',
     image: '/synapse-preview.svg',
     status: 'In development',
+    overviewOnly: true,
     category: 'Mobile app · Product design & development',
     techStack: ['React Native', 'Expo', 'TypeScript'],
-    shortDescription: 'A connected space for movement and mindfulness. Build routines, follow guided sessions, and make progress at your own pace.',
-    description: 'Synapse is a local-first fitness and mindfulness app that brings Body and Mind together. It combines routine planning, guided sessions, and session history in one calm, cohesive experience. The project is currently in development.',
-    problem: 'Movement and mindfulness often live in separate apps, making it harder to build a balanced routine and keep track of progress in one place.',
-    solution: 'Bring both practices into a shared experience, with clear session guidance, reusable routines, and a consistent visual language that distinguishes Body from Mind.',
-    keyFeatures: [
-      'Body & Mind: Guided movement, breathing, and mindfulness sessions in one app.',
-      'Personal routines: Build repeatable practices around your own goals and schedule.',
-      'Session history: Reflect on completed sessions and keep your progress in view.',
-      'Local-first experience: Keep core routines and session history available on your device.',
-      'Optional connection: Account sync and circles support a more connected practice.',
-    ],
+    shortDescription: 'A connected space for movement and mindfulness. Currently in development.',
+    description: 'Synapse is a fitness and mindfulness app that brings Body and Mind together. The project is currently in development, with more to share as it takes shape.',
     screenshots: ['/synapse-preview.svg'],
     galleryLabel: 'Visual identity',
-    challenges: [
-      {
-        icon: <FaQuestionCircle />,
-        title: 'One experience, two practices',
-        content: 'Balance the energy of movement with the calm of mindfulness. Shared layouts and interactions connect the experience, while red and amber distinguish each practice.',
-      },
-      {
-        icon: <FaLightbulb />,
-        title: 'Designing for the moment',
-        content: 'Keep session controls clear and focused, so the interface supports the practice without demanding unnecessary attention.',
-      },
-    ],
-    results: [
-      {
-        icon: <FaMobileAlt />,
-        title: 'An evolving mobile product',
-        content: 'A working app built with React Native, Expo, and TypeScript, bringing routines, guided sessions, and history into a shared experience. Public release is still ahead.',
-      },
-      {
-        icon: <FaPalette />,
-        title: 'A cohesive design system',
-        content: 'Warm graphite surfaces, red Body accents, amber Mind accents, and Solar Gold highlights carry a consistent identity across the app.',
-      },
-    ],
   },
   {
     name: 'Shrine',

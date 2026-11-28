@@ -205,14 +205,14 @@ const ExpandedProject = ({ project, onClose, setProjectExpanded }) => {
         <BackButton type="button" ref={closeRef} onClick={onClose}><FaArrowLeft aria-hidden="true" /> All projects</BackButton>
         <h2 id="project-dialog-title">{project.name}</h2>
       </Header>
-      <TabList role="tablist" aria-label={`${project.name} details`}>
+      {!project.overviewOnly && <TabList role="tablist" aria-label={`${project.name} details`}>
         {sections.map((section, index) => (
           <Tab key={section.id} type="button" role="tab" id={`project-tab-${section.id}`} aria-controls={`project-panel-${section.id}`} aria-selected={activeTab === section.id} tabIndex={activeTab === section.id ? 0 : -1} $active={activeTab === section.id} ref={(element) => { tabRefs.current[index] = element; }} onClick={() => selectTab(section.id)} onKeyDown={(event) => handleTabKey(event, index)}>
             {section.label}
           </Tab>
         ))}
-      </TabList>
-      <Content ref={contentRef} role="tabpanel" id={`project-panel-${activeTab}`} aria-labelledby={`project-tab-${activeTab}`} tabIndex={0}>
+      </TabList>}
+      <Content ref={contentRef} role={project.overviewOnly ? 'region' : 'tabpanel'} id={`project-panel-${activeTab}`} aria-label={project.overviewOnly ? `${project.name} overview` : undefined} aria-labelledby={project.overviewOnly ? undefined : `project-tab-${activeTab}`} tabIndex={0}>
         {activeTab === 'description' && (
           <>
             <Status>{project.status}</Status>
