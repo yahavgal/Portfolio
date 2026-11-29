@@ -2,9 +2,5 @@
   "functions": {
     "api/contact.js": { "maxDuration": 30 }
   },
-  "rewrites": [
-    { "source": "/about", "destination": "/index.html" },
-    { "source": "/projects", "destination": "/index.html" },
-    { "source": "/contact", "destination": "/index.html" }
-  ]
+  "rewrites": [{ "source": "/((?!api/.*).*)", "destination": "/index.html" }]
 }

@@ -17,8 +17,9 @@ Do not prefix credentials with `REACT_APP_`; that would expose them in browser
 JavaScript. The old `REACT_APP_API_URL` variable is no longer used. Messages use
 the authenticated Gmail account as `From` and the visitor as `Reply-To`.
 
-`vercel.json` preserves the API route and makes direct visits to `/about`,
-`/projects`, and `/contact` serve the React application.
+`vercel.json` leaves `/api/*` alone and sends every other address that is not
+a file to the React application, so direct visits to pages such as `/about` or
+`/projects/shrine` work, and unknown addresses reach the site's not-found page.
 
 ## Local development
 

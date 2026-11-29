@@ -1,11 +1,16 @@
 {
   "short_name": "Yahav Gal",
-  "name": "Yahav Gal | Portfolio",
+  "name": "Yahav Gal — Designer who codes",
   "icons": [
     {
       "src": "favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ],
   "start_url": ".",

@@ -1,103 +1,68 @@
 import React from 'react';
 import styled from 'styled-components';
-import { 
-  FaHtml5, FaCss3Alt, FaJsSquare, FaReact, FaNodeJs, FaFigma, FaJava, 
-  FaDatabase, FaGit
-} from 'react-icons/fa';
+import { disciplineColor } from '../themes';
+import { skills } from '../content/profile';
 
 /* Styled Components */
-const SkillsWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 50px 0;
-  width: 100%;
-  padding-bottom: 100px; /* Prevents skills from getting hidden behind footer */
-`;
-
-const SkillsHeadline = styled.h2`
-  font-size: 2rem;
-  font-weight: bold;
-  color: ${(props) => props.theme.accent};
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 30px;
-
-  @media (max-width: 600px) {
-    margin-bottom: 20px;
-  }
-
-  @media (max-width: 400px) {
-    font-size: 1.75rem;
-    margin-bottom: 15px;
-  }
-`;
-
 const SkillsContainer = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  max-width: 600px;
-  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 32px;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
-const SkillCard = styled.div`
-  width: 90px;
-  height: 90px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-
-  svg {
-    font-size: 2rem;
-    color: ${(props) => props.theme.accent};
-    transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out;
+const SkillGroup = styled.div`
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid ${({ theme }) => theme.color.line};
+    font-size: 0.98rem;
+    font-weight: 500;
   }
 
-  &:hover svg {
-    transform: scale(1.15);
-    filter: drop-shadow(0px 0px 10px rgba(${(props) => props.theme.accentRGB}, 0.6));
+  /* The dot carries the discipline: red for code, amber for design, gold for both. */
+  h3::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: ${({ $discipline }) => disciplineColor[$discipline]};
+    box-shadow: 0 0 12px ${({ $discipline }) => disciplineColor[$discipline]};
   }
 
-  span {
-    position: absolute;
-    bottom: -12px;
-    font-size: 0.85rem;
-    color: ${(props) => props.theme.accent};
-    font-weight: bold;
-    opacity: 1;
-    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  ul {
+    margin-top: 12px;
+    list-style: none;
   }
 
-  &:hover span {
-    opacity: 1;
-    transform: translateY(3px);
-    filter: drop-shadow(0px 0px 8px rgba(${(props) => props.theme.accentRGB}, 0.5));
+  li {
+    padding: 5px 0;
+    color: ${({ theme }) => theme.color.textMuted};
+    font-size: 0.96rem;
+    line-height: 1.5;
   }
 `;
 
 /* Component */
 const SkillCategories = () => {
   return (
-    <SkillsWrapper>
-      <SkillsHeadline>My Skills</SkillsHeadline>
-      <SkillsContainer>
-        <SkillCard><FaHtml5 /><span>HTML</span></SkillCard>
-        <SkillCard><FaCss3Alt /><span>CSS</span></SkillCard>
-        <SkillCard><FaJsSquare /><span>JavaScript</span></SkillCard>
-        <SkillCard><FaReact /><span>React</span></SkillCard>
-        <SkillCard><FaNodeJs /><span>Node.js</span></SkillCard>
-        <SkillCard><FaFigma /><span>Figma</span></SkillCard>
-        <SkillCard><FaJava /><span>Java</span></SkillCard>
-        <SkillCard><FaDatabase /><span>SQL</span></SkillCard>
-        <SkillCard><FaGit /><span>Git</span></SkillCard>
-      </SkillsContainer>
-    </SkillsWrapper>
+    <SkillsContainer>
+      {skills.map(({ title, discipline, items }) => (
+        <SkillGroup key={title} $discipline={discipline}>
+          <h3>{title}</h3>
+          <ul>
+            {items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </SkillGroup>
+      ))}
+    </SkillsContainer>
   );
 };
 

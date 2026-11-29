@@ -1,30 +1,30 @@
-import React, { useLayoutEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { useLayoutEffect } from 'react';
+import styled from 'styled-components';
+import { motion } from 'framer-motion';
+import { ease } from '../motion';
+
+const Page = styled(motion.div)`
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+`;
 
 const pageVariants = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
-  exit: { opacity: 0, y: -20, transition: { duration: 0.4, ease: "easeInOut" } },
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.42, ease } },
+  exit: { opacity: 0, y: -8, transition: { duration: 0.18, ease: 'easeIn' } },
 };
 
+// Wraps a page so it fades in on arrival and out on leave, and starts at the top.
 const PageTransition = ({ children }) => {
-  const reduceMotion = useReducedMotion();
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, []);
+
   return (
-    <motion.div 
-      initial="initial" 
-      animate="animate" 
-      exit="exit" 
-      variants={reduceMotion ? {
-        initial: { opacity: 1, y: 0 },
-        animate: { opacity: 1, y: 0 },
-        exit: { opacity: 1, y: 0 },
-      } : pageVariants}
-    >
+    <Page initial="initial" animate="animate" exit="exit" variants={pageVariants}>
       {children}
-    </motion.div>
+    </Page>
   );
 };
 

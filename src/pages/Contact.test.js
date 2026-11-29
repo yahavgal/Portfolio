@@ -1,10 +1,10 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ThemeProvider } from 'styled-components';
-import { darkTheme } from '../themes';
+import { theme } from '../themes';
 import Contact from './Contact';
 
 function renderForm() {
-  render(<ThemeProvider theme={darkTheme}><Contact /></ThemeProvider>);
+  render(<ThemeProvider theme={theme}><Contact /></ThemeProvider>);
   fireEvent.change(screen.getByLabelText('Your name'), { target: { value: ' Alex ' } });
   fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'alex@example.com' } });
   fireEvent.change(screen.getByLabelText('Your message'), { target: { value: ' A project idea ' } });
@@ -24,9 +24,9 @@ test('sends to the same-origin API, prevents duplicate submits, and confirms suc
   expect(fetch.mock.calls[0][0]).toBe('/api/contact');
   expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ name: 'Alex', email: 'alex@example.com', message: 'A project idea', website: '' });
   await act(async () => resolveRequest({ ok: true, json: async () => ({ success: true }) }));
-  expect(screen.getByRole('status')).toHaveTextContent('Message sent.');
+  expect(await screen.findByRole('status')).toHaveTextContent('Message sent.');
   fireEvent.click(screen.getByRole('button', { name: 'Send another message' }));
-  expect(screen.getByLabelText('Your name')).toHaveValue('');
+  expect(await screen.findByLabelText('Your name')).toHaveValue('');
 });
 
 test('HTTP failures retain the message and let the visitor retry', async () => {
